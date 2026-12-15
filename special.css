@@ -142,7 +142,7 @@ header p {
 .jumbotron {
   display: flex;
   align-items: center;
-  background-image: url('https://i.imgur.com/Sv0smhC.jpg');
+  background-color: #444133;
   background-size: cover;
   background-attachment: fixed;
   color: #ffffff;

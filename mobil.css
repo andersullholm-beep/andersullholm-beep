@@ -1,0 +1,47 @@
+/* mobil.css - gör sajten användbar på mobil och smala fönster.
+   Laddas sist på varje sida så att den går före de äldre CSS-filerna. */
+
+html, body { min-width: 0 !important; }
+img { max-width: 100%; }
+body { overflow-wrap: break-word; }
+
+@media (max-width: 800px) {
+  body { overflow-x: hidden; }
+
+  /* Sidhuvud och meny */
+  header { padding: 12px 0; }
+  header .row { flex-wrap: wrap; align-items: center; margin: 0 12px; width: auto; }
+  header .row > .col-sm-8 { display: none; }
+  #bulb { height: 40px; width: auto; max-width: 100%; }
+  header nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; margin-top: 8px !important; }
+  header nav .btn-nav,
+  header nav .dropbtn { font-size: 1rem; margin-left: 0; margin-right: 6px; padding: 6px 8px; }
+
+  /* Stora rubrikbilden */
+  .jumbotron { height: auto !important; min-height: 180px; padding: 28px 0; background-attachment: scroll !important; }
+  .jumbotron .row { margin: 0 12px; }
+  .jumbotron h2 { font-size: 30px !important; line-height: 1.2; }
+  .jumbotron h3 { font-size: 18px; }
+
+  /* Innehåll */
+  .container { padding-left: 15px; padding-right: 15px; }
+  header.container { padding-left: 0; padding-right: 0; }
+  .imgdiv { padding-right: 0 !important; }
+  #main { font-size: 1.4em; padding-right: 0; }
+
+  /* Kontaktrutan som poppar upp */
+  .popup-call-contact { width: 90% !important; max-height: 85vh; overflow: auto; }
+  .form, .popup-text { float: none; width: 100%; }
+  .form { font-size: 1.1em; }
+  .popup-text p { font-size: 1.1em; }
+
+  /* Sidfot */
+  footer { position: static !important; bottom: auto !important; height: auto !important; margin-top: 2em; font-size: 1.1em; }
+  footer .row { flex-wrap: wrap; margin: 0 12px; }
+  footer .row > p,
+  footer ul,
+  footer ul li { float: none; width: auto; }
+  footer ul { display: flex; align-items: center; flex-wrap: wrap; padding: 0; margin: 0; }
+  footer ul li { margin-right: 14px; padding: 0; }
+  footer .footerkontakt { margin-right: 14px !important; }
+}
