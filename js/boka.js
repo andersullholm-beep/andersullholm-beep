@@ -125,22 +125,24 @@ $(document).ready(function() {
             }
         })
         .on('success.form.bv', function(e) {
-            $('#success_message').slideDown({ opacity: "show" }, "slow") // Do something ...
-                $('#contact_form').data('bootstrapValidator').resetForm();
-
-            // Prevent form submission
+            // Prevent the normal form submission
             e.preventDefault();
 
-            // Get the form instance
             var $form = $(e.target);
-
-            // Get the BootstrapValidator instance
             var bv = $form.data('bootstrapValidator');
+            $('#success_message, #error_message').hide();
 
-            // Use Ajax to submit form data
-            $.post($form.attr('action'), $form.serialize(), function(result) {
-                console.log(result);
-            }, 'json');
+            // Show the thank-you message only if Formspree accepted the request
+            $.post($form.attr('action'), $form.serialize(), null, 'json')
+                .done(function() {
+                    $('#success_message').slideDown('slow');
+                    $form[0].reset();
+                    bv.resetForm();
+                })
+                .fail(function() {
+                    $('#error_message').slideDown('slow');
+                    bv.disableSubmitButtons(false);
+                });
         });
 });
 
